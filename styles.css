@@ -1,0 +1,95 @@
+:root{
+	--bg: #0b0b12;
+	--card: #0f1117;
+	--neon-start: #9b5cff;
+	--neon-end: #5b2bff;
+	--text: #e9e7ff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family:Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+	background:linear-gradient(180deg,#060615 0%, #0b0b12 100%);
+	color:var(--text);
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding:2rem;
+}
+
+.container{
+	background:rgba(255,255,255,0.02);
+	padding:2.2rem;
+	border-radius:12px;
+	box-shadow:0 8px 40px rgba(11,8,25,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+	max-width:640px;
+	text-align:center;
+}
+
+.lead{opacity:0.85}
+
+/* Неоновая фиолетовая кнопка */
+.neon-btn{
+	--pad-y: 0.7rem;
+	--pad-x: 1.6rem;
+	position:relative;
+	display:inline-block;
+	padding:var(--pad-y) var(--pad-x);
+	font-size:1.05rem;
+	color:var(--text);
+	background:linear-gradient(180deg, rgba(155,92,255,0.12), rgba(91,43,255,0.08));
+	border:1px solid rgba(155,92,255,0.35);
+	border-radius:12px;
+	cursor:pointer;
+	transition:transform .12s ease, box-shadow .12s ease;
+	text-shadow:0 2px 8px rgba(91,43,255,0.12);
+	backdrop-filter: blur(4px);
+}
+
+.neon-btn::before,
+.neon-btn::after{
+	content:'';
+	position:absolute;
+	inset:0;
+	border-radius:12px;
+	z-index:-1;
+}
+
+/* Outer glow */
+.neon-btn::before{
+	filter:blur(18px);
+	background:linear-gradient(90deg,var(--neon-start), var(--neon-end));
+	opacity:0.85;
+	transform:scale(1.15);
+}
+
+/* Inner soft glow with animation */
+.neon-btn::after{
+	background:radial-gradient(ellipse at center, rgba(155,92,255,0.32), rgba(91,43,255,0.08) 60%, transparent 70%);
+	mix-blend-mode:screen;
+	opacity:0.9;
+	transform:translateY(6px) scale(0.98);
+}
+
+.neon-btn:hover{
+	transform:translateY(-3px) scale(1.02);
+	box-shadow:0 12px 40px rgba(91,43,255,0.25), 0 0 60px rgba(155,92,255,0.12) inset;
+}
+
+.neon-btn:active{
+	transform:translateY(0) scale(0.99);
+	box-shadow:0 6px 20px rgba(91,43,255,0.18);
+}
+
+.neon-btn[disabled]{
+	opacity:0.5;
+	cursor:not-allowed;
+	box-shadow:none;
+}
+
+/* Small responsive tweaks */
+@media (max-width:420px){
+	.neon-btn{font-size:0.95rem; padding:0.6rem 1.1rem}
+}
